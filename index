@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registro de Venta de Monedas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #007BFF;
+      --success: #28a745;
+      --danger: #dc3545;
+      --warning: #ffc107;
+      --dark: #343a40;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.5em;
+      font-weight: 500;
+    }
+
+    .panel {
+      padding: 30px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    h3, h4 {
+      color: var(--dark);
+      margin-top: 0;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+      box-sizing: border-box;
+      transition: border 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      margin-top: 15px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    button.success { background: var(--success); }
+    button.success:hover { background: #1e7e34; }
+
+    button.danger {
+      background: var(--danger);
+      padding: 6px 10px;
+      font-size: 0.9em;
+    }
+    button.danger:hover { background: #c82333; }
+
+    button.warning { background: var(--warning); }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 15px;
+      background: var(--light);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .mensaje {
+      padding: 12px;
+      margin: 15px 0;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 500;
+      opacity: 0;
+      height: 0;
+      transition: opacity 0.3s ease, height 0.3s ease;
+    }
+
+    .mensaje.show {
+      opacity: 1;
+      height: auto;
+      margin-bottom: 15px;
+    }
+
+    .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    .alert-danger { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--gray);
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 600px) {
+      .panel { padding: 20px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>🔐 Sistema de Registro de Ventas</header>
+
+  <!-- Panel de Login -->
+  <div id="loginPanel" class="panel">
+    <h3>Iniciar Sesión</h3>
+    <label>Usuario:</label>
+    <input type="text" id="loginUser" placeholder="Ingresa tu usuario" required>
+
+    <label>Contraseña:</label>
+    <input type="password" id="loginPass" placeholder="Ingresa tu contraseña" required>
+
+    <button onclick="login()">Entrar</button>
+    <div id="loginMsg" class="mensaje"></div>
+  </div>
+
+  <!-- Formulario de Venta -->
+  <div id="formPanel" class="panel hidden">
+    <h3>📝 Registro de Venta de Monedas</h3>
+    <form id="formVentas">
+      <label>ID Usuario:</label>
+      <input type="text" id="idUsuario" placeholder="Ej: USR-001" required>
+
+      <label>Agencia:</label>
+      <select id="agencia" required>
+        <option value="">Selecciona una agencia</option>
+      </select>
+
+      <label>Monto (USD):</label>
+      <input type="number" id="monto" placeholder="0.00" step="0.01" min="0" required>
+
+      <label>Tipo de Venta:</label>
+      <select id="tipoVenta" required>
+        <option value="Efectivo">Efectivo</option>
+        <option value="Adelanto">Adelanto</option>
+        <option value="Salario">Salario</option>
+      </select>
+
+      <button type="submit" class="success">💾 Guardar Venta</button>
+    </form>
+    <div id="mensaje" class="mensaje"></div>
+  </div>
+
+  <!-- Panel Admin - Agencias -->
+  <div id="adminPanel" class="panel hidden">
+    <h3>🏢 Administrar Agencias</h3>
+    <div class="btn-group">
+      <input type="text" id="nuevaAgencia" placeholder="Nombre de nueva agencia">
+      <button onclick="agregarAgencia()" class="warning">➕ Agregar Agencia</button>
+    </div>
+
+    <h4>Agencias Actuales:</h4>
+    <ul id="listaAgencias"></ul>
+  </div>
+
+  <!-- Panel Admin - Usuarios -->
+  <div id="usuariosPanel" class="panel hidden">
+    <h3>👥 Administrar Usuarios</h3>
+    <div class="btn-group">
+      <input type="text" id="nuevoUsuario" placeholder="Nombre de usuario">
+      <input type="text" id="nuevaContrasena" placeholder="Contraseña">
+      <select id="nuevoRol">
+        <option value="normal">Usuario Normal</option>
+        <option value="admin">Administrador</option>
+      </select>
+      <button onclick="agregarUsuario()" class="warning">➕ Agregar Usuario</button>
+    </div>
+
+    <h4>Usuarios Registrados:</h4>
+    <ul id="listaUsuarios"></ul>
+  </div>
+
+  <footer>
+    Sistema de Ventas © <span id="year"></span>. Todos los derechos reservados.
+  </footer>
+</div>
+
+<script>
+  // Inicialización
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  let USUARIOS = {
+    admin: { password: "1234", rol: "admin" },
+    juan: { password: "abc123", rol: "normal" },
+    maria: { password: "xyz456", rol: "normal" }
+  };
+
+  let agencias = ["Falcons", "Crystal Moon", "Shustore", "LeeSki", "Yohoo"];
+  let usuarioActual = null;
+
+  // Función para mostrar mensajes temporales
+  function mostrarMensaje(elementId, texto, tipo) {
+    const msg = document.getElementById(elementId);
+    msg.textContent = texto;
+    msg.className = `mensaje ${tipo === 'error' ? 'alert-danger' : 'alert-success'} show`;
+    setTimeout(() => {
+      msg.classList.remove('show');
+    }, 3000);
+  }
+
+  // Login
+  function login() {
+    const user = document.getElementById("loginUser").value.trim();
+    const pass = document.getElementById("loginPass").value.trim();
+
+    if (!user || !pass) {
+      mostrarMensaje("loginMsg", "⚠️ Por favor, completa todos los campos", "error");
+      return;
+    }
+
+    if (USUARIOS[user] && USUARIOS[user].password === pass) {
+      usuarioActual = user;
+      document.getElementById("loginPanel").classList.add("hidden");
+      document.getElementById("formPanel").classList.remove("hidden");
+      cargarAgencias();
+
+      if (USUARIOS[user].rol === "admin") {
+        document.getElementById("adminPanel").classList.remove("hidden");
+        document.getElementById("usuariosPanel").classList.remove("hidden");
+        cargarUsuarios();
+      }
+    } else {
+      mostrarMensaje("loginMsg", "❌ Usuario o contraseña incorrectos", "error");
+    }
+  }
+
+  // Cargar agencias
+  function cargarAgencias() {
+    const select = document.getElementById("agencia");
+    const lista = document.getElementById("listaAgencias");
+    select.innerHTML = '<option value="">Selecciona una agencia</option>';
+    lista.innerHTML = "";
+
+    agencias.forEach((agencia, index) => {
+      const option = document.createElement("option");
+      option.value = agencia;
+      option.textContent = agencia;
+      select.appendChild(option);
+
+      if (USUARIOS[usuarioActual].rol === "admin") {
+        const li = document.createElement("li");
+        li.textContent = agencia;
+        const btnQuitar = document.createElement("button");
+        btnQuitar.textContent = "❌";
+        btnQuitar.className = "danger";
+        btnQuitar.onclick = () => {
+          agencias.splice(index, 1);
+          cargarAgencias();
+          mostrarMensaje("mensaje", `Agencia "${agencia}" eliminada.`, "success");
+        };
+        li.appendChild(btnQuitar);
+        lista.appendChild(li);
+      }
+    });
+  }
+
+  // Agregar agencia
+  function agregarAgencia() {
+    const input = document.getElementById("nuevaAgencia");
+    const nueva = input.value.trim();
+
+    if (!nueva) {
+      mostrarMensaje("mensaje", "⚠️ Ingresa un nombre de agencia", "error");
+      return;
+    }
+
+    if (agencias.includes(nueva)) {
+      mostrarMensaje("mensaje", `⚠️ La agencia "${nueva}" ya existe`, "error");
+      return;
+    }
+
+    agencias.push(nueva);
+    input.value = "";
+    cargarAgencias();
+    mostrarMensaje("mensaje", `✅ Agencia "${nueva}" agregada con éxito`, "success");
+  }
+
+  // Cargar usuarios
+  function cargarUsuarios() {
+    const lista = document.getElementById("listaUsuarios");
+    lista.innerHTML = "";
+    for (const user in USUARIOS) {
+      const li = document.createElement("li");
+      li.textContent = `${user} (${USUARIOS[user].rol})`;
+
+      if (user !== "admin" && user !== usuarioActual) {
+        const btnQuitar = document.createElement("button");
+        btnQuitar.textContent = "❌";
+        btnQuitar.className = "danger";
+        btnQuitar.onclick = () => {
+          delete USUARIOS[user];
+          cargarUsuarios();
+          mostrarMensaje("mensaje", `Usuario "${user}" eliminado`, "success");
+        };
+        li.appendChild(btnQuitar);
+      }
+
+      lista.appendChild(li);
+    }
+  }
+
+  // Agregar usuario
+  function agregarUsuario() {
+    const userInput = document.getElementById("nuevoUsuario");
+    const passInput = document.getElementById("nuevaContrasena");
+    const rol = document.getElementById("nuevoRol").value;
+
+    const nuevoUser = userInput.value.trim();
+    const nuevaPass = passInput.value.trim();
+
+    if (!nuevoUser || !nuevaPass) {
+      mostrarMensaje("mensaje", "⚠️ Completa todos los campos", "error");
+      return;
+    }
+
+    if (USUARIOS[nuevoUser]) {
+      mostrarMensaje("mensaje", `⚠️ El usuario "${nuevoUser}" ya existe`, "error");
+      return;
+    }
+
+    USUARIOS[nuevoUser] = { password: nuevaPass, rol };
+    userInput.value = "";
+    passInput.value = "";
+    cargarUsuarios();
+    mostrarMensaje("mensaje", `✅ Usuario "${nuevoUser}" agregado`, "success");
+  }
+
+  // Enviar formulario de venta
+  document.getElementById('formVentas').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const data = {
+      idUsuario: document.getElementById('idUsuario').value.trim(),
+      agencia: document.getElementById('agencia').value,
+      monto: parseFloat(document.getElementById('monto').value).toFixed(2),
+      tipoVenta: document.getElementById('tipoVenta').value,
+      registradoPor: usuarioActual,
+      fecha: new Date().toLocaleString()
+    };
+
+    if (!data.idUsuario || !data.agencia || !data.monto || isNaN(data.monto)) {
+      mostrarMensaje("mensaje", "⚠️ Completa todos los campos correctamente", "error");
+      return;
+    }
+
+    // Cambia esta URL por la de tu Google Apps Script
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxrnvIUTrc79eX51OmanpJM7EcTenxv9-ciXDzQ1iP_PYj5Q9IEycf4pRib7dwF00Iu/exec";
+
+    fetch(scriptURL, {
+      method: "POST",
+      mode: 'no-cors', // Importante en Google Sites
+      contentType: 'application/json',
+      body: JSON.stringify(data)
+    })
+    .then(() => {
+      mostrarMensaje("mensaje", "✅ Venta registrada con éxito", "success");
+      this.reset();
+    })
+    .catch(err => {
+      console.error('Error:', err);
+      mostrarMensaje("mensaje", "⚠️ Error al enviar. Revisa conexión.", "error");
+    });
+  });
+</script>
+
+</body>
+</html>
